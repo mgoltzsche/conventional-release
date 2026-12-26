@@ -66,10 +66,20 @@ echo "CHANGELOG=$CHANGELOG_BASE64" >> $GITHUB_STATE
 # Set GitHub Action outputs
 echo version="$NXTVER"  >> $GITHUB_OUTPUT
 echo publish=$ISRELEASE >> $GITHUB_OUTPUT
+{
+	echo 'changelog<<CHANGELOG_EOF'
+	echo "$CHANGELOG"
+	echo 'CHANGELOG_EOF'
+} >> $GITHUB_OUTPUT
 
 # Export GitHub Action env vars for subsequent steps
 echo "RELEASE_VERSION=$NXTVER"    >> $GITHUB_ENV
 echo "RELEASE_PUBLISH=$ISRELEASE" >> $GITHUB_ENV
+{
+	echo 'RELEASE_CHANGELOG<<CHANGELOG_EOF'
+	echo "$CHANGELOG"
+	echo 'CHANGELOG_EOF'
+} >> $GITHUB_ENV
 
 echo "version: $NXTVER"
 echo "publish: $ISRELEASE"

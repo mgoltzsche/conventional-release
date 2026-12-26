@@ -32,10 +32,14 @@ Please also note that the `actions/checkout` Action must be configured with `fet
 To run subsequent steps conditionally depending on whether it is a release build, use the Action output `publish` as condition.
 (In case of a release build, a git tag is pushed and a GitHub release created by the Action's post-entrypoint only after all steps within the job succeeded.)
 
+The Action output `changelog` contains the changelog of the next version.
+Within non-release builds it holds the changelog that would result from the current commits.
+
 Corresponding to its outputs, the Action exports the following environment variables to subsequent steps:
 
 * `RELEASE_VERSION`: The semantic version (or manually pushed tag) of the release without leading `v`. During non-release builds this holds the next version with a `-dev-<SHA>` suffix.
 * `RELEASE_PUBLISH`: Is `true` when release build, otherwise empty.
+* `RELEASE_CHANGELOG`: The changelog of the next version. During non-release builds it holds the changelog that would result from the current commits.
 
 ### Example workflow
 

@@ -55,6 +55,8 @@ outputs:
     description: Next version
   publish:
     description: Is 'true' when release build, otherwise empty (truthy false)
+  changelog:
+    description: Changelog of the next version
 
 runs:
   using: docker
